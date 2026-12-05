@@ -68,3 +68,9 @@ footer.shell{border-top:1px solid #cfc6c0;display:flex;align-items:center;justif
 @media(max-width:700px){.cover-motion-controls{bottom:6px}.cover-motion-controls .picture-control{min-height:36px;font-size:.8rem}.cover-motion-controls .replay-control{width:36px}.reader-tools .picture-control{font-size:.8rem}.reader-tools{column-gap:10px;row-gap:8px}}
 .living-picture[data-playing=true][data-scene=cover] .picture-plane img {animation:flight-camera 7s ease-in-out infinite alternate}
 @keyframes flight-camera {from{transform:scale(1.025) translate(-.7%,.5%)}to{transform:scale(1.095) translate(1.3%,-.9%)}}
+
+.character-scene{display:block;position:relative;aspect-ratio:3/2}
+.character-scene .scene-poster,.fb-plate .character-scene .scene-poster,.character-film{display:block;width:100%;height:100%;object-fit:contain}
+.character-film{position:absolute;inset:0;pointer-events:none;opacity:0}
+.character-film[data-visible=true]{opacity:1}
+.character-scene .scene-replay,.lightbox .character-scene .scene-replay{display:inline-flex;position:absolute;inset:8px auto auto 8px;width:auto;height:auto;min-height:35px;padding:6px 10px;z-index:2;box-shadow:0 1px 5px #211a2f70;font-size:.8rem;color:#2d233d;background:#fffaf0f5}

@@ -23,13 +23,13 @@ function Cover({animate}:{animate:boolean}) {
   </div>;
 }
 
-function PageFace({page, side,animate=false}: {page: number; side: Side;animate?:boolean}) {
+function PageFace({page, side,animate=false,resting=false}: {page: number; side: Side;animate?:boolean;resting?:boolean}) {
   if (page === 1) return side === "left" ? null : <Cover animate={animate}/>;
   const scene = pages.find(p => p.number === page)!;
   return <div className={"fb-paper fb-" + side}>
     <div className="fb-running" aria-hidden="true"><span>{side === "left" ? "Sereen Khatib" : "Super Kids"}</span></div>
     {side !== "right" && <div className="fb-plate">
-      <LivingPicture scene={scene.art} alt={scene.alt} active={animate}/>
+      <LivingPicture scene={scene.art} alt={scene.alt} active={animate} characterScene={resting}/>
     </div>}
     {side !== "left" && <div className="fb-story">
       <h2>{scene.title}</h2>
@@ -159,9 +159,9 @@ export function Flipbook({page, tracks, motion}: {page: number; tracks: Record<n
         }}>
         {turn && !single && <div className="fb-sizing" aria-hidden="true"><PageFace page={Math.max(page, pages[0].number)} side="right"/></div>}
         {!single && <div className={"fb-base fb-base-left" + (left === 1 ? " fb-empty" : "")}
-          aria-hidden={!!turn}><PageFace page={left} side="left" animate={!turn && motion.enabled}/></div>}
+          aria-hidden={!!turn}><PageFace page={left} side="left" animate={!turn && motion.enabled} resting={!turn}/></div>}
         <div className={"fb-base fb-base-right" + (page === 1 && !turn ? " fb-front" : "")} aria-hidden={!!turn}>
-          <PageFace page={single ? page : right} side={single ? "single" : "right"} animate={!turn && motion.enabled}/>
+          <PageFace page={single ? page : right} side={single ? "single" : "right"} animate={!turn && motion.enabled} resting={!turn}/>
         </div>
         {turn && <div key={turn.from + "-" + turn.to} className={"fb-leaf " + (forward ? "fb-forward" : "fb-backward")}
           aria-hidden="true" onAnimationEnd={e => {if (e.target === e.currentTarget) setTurn(null);}}>

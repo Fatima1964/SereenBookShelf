@@ -123,7 +123,7 @@ export default function Home(){
         {!studio && <MotionButton {...motion}/>}
         <button className="text-size" aria-pressed={large} onClick={toggleText}><span aria-hidden="true">Aa</span>{large?"Standard text":"Larger text"}</button></div>
       <section className="spread" aria-labelledby="scene-title">
-        <div className="spread-art"><LivingPicture scene={scene.art} alt={scene.alt} active={motion.enabled && !studio && !enlarged}/>
+        <div className="spread-art"><LivingPicture scene={scene.art} alt={scene.alt} characterScene={!studio} active={motion.enabled && !studio && !enlarged}/>
           <button className="enlarge" aria-label="Enlarge illustration" onClick={()=>{illustration.current?.showModal();setEnlarged(true);}}><Icon name="expand" size={18}/></button></div>
         <article className="paper">
           <p className="section-kicker"><span></span>{studio?"Author studio":"Super Kids"}<b>·</b>Page {page}</p>
@@ -147,7 +147,7 @@ export default function Home(){
       </div>
       {studio&&<p className="progress-note">{pages.filter(p => tracks[p.number]).length} of {pages.length} pages recorded</p>}
       <dialog ref={illustration} className="lightbox" onClose={()=>setEnlarged(false)} onClick={e=>{if(e.target===illustration.current)illustration.current.close();}}>
-        <div><LivingPicture scene={scene.art} alt={scene.alt} active={motion.enabled && enlarged && !studio}/>{enlarged && !studio && <MotionButton {...motion}/>}<button aria-label="Close illustration" onClick={()=>illustration.current?.close()}><Icon name="close"/></button></div></dialog>
+        <div><LivingPicture scene={scene.art} alt={scene.alt} characterScene={enlarged && !studio} active={motion.enabled && enlarged && !studio}/>{enlarged && !studio && <MotionButton {...motion}/>}<button aria-label="Close illustration" onClick={()=>illustration.current?.close()}><Icon name="close"/></button></div></dialog>
     </>}
     </main>
     <footer className="shell"><span><Icon name="book" size={16}/>Sereen’s Bookshelf</span><span><img src="/art/sk.svg" alt="" width="24" height="24"/> Sereen Khatib</span></footer>
