@@ -110,7 +110,7 @@ export default function Home(){
       </section>
       <section id="pages" className="contents" aria-labelledby="contents-title">
         <div className="contents-header"><div className="contents-title"><span className="contents-icon"><Icon name="pages" size={22}/></span><h2 id="contents-title">Inside the story</h2></div>
-        <span className="count">{pages.length} animated story pages</span></div>
+        <span className="count">{pages.length} story pages</span></div>
         <div className="card-grid">{pages.map(s=><a className="scene-card" href={"#read/"+s.number} key={s.number}
           onPointerEnter={e=>{if(e.pointerType!=="touch") setPreview(s.art);}} onPointerLeave={()=>setPreview(null)}
           onFocus={()=>setPreview(s.art)} onBlur={()=>setPreview(null)}>
@@ -150,7 +150,7 @@ export default function Home(){
       </div>
       {studio&&<p className="progress-note">{pages.filter(p => tracks[p.number]).length} of {pages.length} pages recorded</p>}
       <dialog ref={illustration} className="lightbox" onClose={()=>setEnlarged(false)} onClick={e=>{if(e.target===illustration.current)illustration.current.close();}}>
-        <div><LivingPicture scene={scene.art} alt={scene.alt} characterScene={enlarged && !studio} active={motion.enabled && enlarged && !studio}/>{enlarged && !studio && <MotionButton {...motion}/>}<button aria-label="Close illustration" onClick={()=>illustration.current?.close()}><Icon name="close"/></button></div></dialog>
+        <div><LivingPicture scene={scene.art} alt={scene.alt} characterScene={enlarged && !studio} active={motion.enabled && enlarged && !studio}/>{enlarged && !studio && hasCharacterFilm(scene.art) && <MotionButton {...motion}/>}<button aria-label="Close illustration" onClick={()=>illustration.current?.close()}><Icon name="close"/></button></div></dialog>
     </>}
     </main>
     <footer className="shell"><span><Icon name="book" size={16}/>Sereen’s Bookshelf</span><span><img src="/art/sk.svg" alt="" width="24" height="24"/> Sereen Khatib</span></footer>

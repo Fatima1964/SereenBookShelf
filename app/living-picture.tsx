@@ -39,7 +39,7 @@ export function LivingPicture(props:PictureProps) {
   if(props.characterScene && hasCharacterFilm(props.scene)) {
     return <CharacterScene key={props.scene} scene={props.scene} alt={props.alt} active={props.active}/>;
   }
-  return <Picture key={props.scene} {...props}/>;
+  return <Picture key={props.scene} {...props} active={props.active && !props.characterScene}/>;
 }
 
 function Picture({scene,alt,active,className="",priority=false,preview=false,restart=0,lazy=false}:PictureProps) {

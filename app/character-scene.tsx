@@ -9,8 +9,7 @@ const descriptions = {
   exam: "Pencils move across the exam papers. The classroom light goes out, and the children look up.",
   "gray-sky": "A storm gathers above the school. Sophia raises her arm toward the dark clouds.",
   pendants: "The children reach for their necklaces. Their pendants light up and their superhero suits appear.",
-  teamwork: "Leo rises above his friends. The four heroes stretch out their hands and push a glowing shield toward the zombies.",
-  victory: "Back in everyday clothes, the friends jump, exchange high fives, and wave in the sunny city square."
+  teamwork: "Leo rises above his friends. The four heroes stretch out their hands and push a glowing shield toward the zombies."
 };
 
 type Clip = keyof typeof descriptions;
