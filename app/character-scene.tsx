@@ -7,7 +7,7 @@ const descriptions = {
   ride: "Eric, Sophia, Leo, and Aliyah race across the driveway and climb into Mom’s silver car.",
   arrival: "The four friends run up the school steps and through the entrance.",
   exam: "Pencils move across the exam papers. The classroom light goes out, and the children look up.",
-  "gray-sky": "A storm gathers above the school. Sophia raises her arm toward the dark clouds.",
+  "gray-sky": "The four friends watch dark clouds gather above the school as leaves blow past.",
   pendants: "The children reach for their necklaces. Their pendants light up and their superhero suits appear.",
   teamwork: "Leo rises above his friends. The four heroes stretch out their hands and push a glowing shield toward the zombies."
 };
