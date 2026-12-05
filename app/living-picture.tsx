@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useRef,useState,type CSSProperties} from "react";
-import {CharacterScene} from "./character-scene";
+import {CharacterScene,hasCharacterFilm} from "./character-scene";
 import {Icon} from "./icons";
 import {preparePainting} from "./anidoodle/living-art";
 import {drawEffects} from "./anidoodle/scene-effects";
@@ -36,7 +36,7 @@ export function MotionButton({enabled,toggle}: {enabled:boolean;toggle:()=>void}
 
 type PictureProps={scene:string;alt:string;active:boolean;className?:string;priority?:boolean;characterScene?:boolean;preview?:boolean;restart?:number;lazy?:boolean};
 export function LivingPicture(props:PictureProps) {
-  if(props.characterScene && (props.scene==="arrival" || props.scene==="pendants")) {
+  if(props.characterScene && hasCharacterFilm(props.scene)) {
     return <CharacterScene key={props.scene} scene={props.scene} alt={props.alt} active={props.active}/>;
   }
   return <Picture key={props.scene} {...props}/>;

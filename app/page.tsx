@@ -4,6 +4,7 @@ import {isStoryPage, pages} from "./book";
 import {Icon} from "./icons";
 import {Flipbook} from "./flipbook";
 import {BookDownload} from "./book-download";
+import {FilmPreview,hasCharacterFilm} from "./character-scene";
 import {StoryDoodle} from "./story-doodle";
 import {LivingPicture,MotionButton,usePictureMotion} from "./living-picture";
 import {Recorder} from "./recorder";
@@ -109,11 +110,13 @@ export default function Home(){
       </section>
       <section id="pages" className="contents" aria-labelledby="contents-title">
         <div className="contents-header"><div className="contents-title"><span className="contents-icon"><Icon name="pages" size={22}/></span><h2 id="contents-title">Inside the story</h2></div>
-        <span className="count">{pages.length} story pages</span></div>
+        <span className="count">{pages.length} animated story pages</span></div>
         <div className="card-grid">{pages.map(s=><a className="scene-card" href={"#read/"+s.number} key={s.number}
           onPointerEnter={e=>{if(e.pointerType!=="touch") setPreview(s.art);}} onPointerLeave={()=>setPreview(null)}
           onFocus={()=>setPreview(s.art)} onBlur={()=>setPreview(null)}>
-          <div className="card-art"><LivingPicture scene={s.art} alt={s.alt} active={motion.enabled && preview===s.art} preview lazy/><span className="page-tab">Page {s.number}</span></div>
+          <div className="card-art"><LivingPicture scene={s.art} alt={s.alt} active={false} preview lazy/>
+            {motion.enabled && preview===s.art && hasCharacterFilm(s.art) && <FilmPreview key={s.art} scene={s.art}/>}
+            <span className="page-tab">Page {s.number}</span></div>
           <div className="card-copy"><h3>{s.title}</h3><Icon name="book" size={17}/></div>
         </a>)}</div>
       </section>
