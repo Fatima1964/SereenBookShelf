@@ -4,6 +4,7 @@ import {isStoryPage, pages} from "./book";
 import {Icon} from "./icons";
 import {Flipbook} from "./flipbook";
 import {BookDownload} from "./book-download";
+import {StoryDoodle} from "./story-doodle";
 import {Recorder} from "./recorder";
 import {AuthorAccess} from "./author-access";
 
@@ -88,12 +89,13 @@ export default function Home(){
             <a className="button primary" href="#read/2"><Icon name="book"/>Read the story</a>
             <a className="button outline" href="#flipbook"><Icon name="layers"/>Flipbook view</a>
           </div>
+          <BookDownload/>
           {allRecorded && <a className="listen-story" href="#listen/2"><Icon name="headphones" size={18}/>Listen to the story</a>}
         </div>
         <div className="hero-visual">
           <div className="art-stack"><img className="cover-art" src="/art/cover.webp" alt="Eric, Sophia, Leo, and Aliyah fly above the city in their superhero suits." fetchPriority="high"/></div>
           <span className="art-label"><span aria-hidden="true">★</span> Superhero fiction</span>
-          <span className="spark s-one" aria-hidden="true">✦</span><span className="spark s-two" aria-hidden="true">✧</span>
+          <StoryDoodle scene="cover"/>
         </div>
       </section>
       <section id="pages" className="contents" aria-labelledby="contents-title">
@@ -113,7 +115,10 @@ export default function Home(){
           <button className="enlarge" aria-label="Enlarge illustration" onClick={()=>illustration.current?.showModal()}><Icon name="expand" size={18}/></button></div>
         <article className="paper">
           <p className="section-kicker"><span></span>{studio?"Author studio":"Super Kids"}<b>·</b>Page {page}</p>
-          <h1 id="scene-title" ref={titleRef} tabIndex={-1}>{scene.title}</h1>
+          <div className="scene-heading">
+            <h1 id="scene-title" ref={titleRef} tabIndex={-1}>{scene.title}</h1>
+            {!studio && <StoryDoodle key={scene.art} scene={scene.art}/>}
+          </div>
           <div className={"prose"+(large?" large":"")}>{scene.paragraphs.map(p=><p key={p}>{p}</p>)}</div>
           {!studio && <div className="reader-audio">{tracks[page]?<><div className="audio-label"><Icon name="headphones" size={18}/>Author’s narration</div>
             <audio key={page+"-"+tracks[page]} aria-label={"Listen to page "+page} controls preload="metadata" autoPlay={mode==="listen"} src={"/api/narration/"+page+"?v="+tracks[page]} onEnded={()=>{if(mode==="listen" && nextPage && tracks[nextPage.number]) location.hash="listen/"+nextPage.number;}}/></>:editable!==false&&<a className="record-page" href={"#studio/"+page}><Icon name="mic" size={17}/>Record this page</a>}</div>}
@@ -121,7 +126,6 @@ export default function Home(){
           {studio && editable !== null && (editable===false && codeAccess ? <AuthorAccess refresh={refresh}/> : editable===false?<p className="feedback">Sign in with the author’s account to record this book.</p>:<Recorder key={page} page={page} revision={tracks[page]} saved={rev=>setTracks(prev=>({...prev,[page]:rev}))} lock={setLock} refresh={refresh}/>)}
           {loadError&&<div className="feedback">Saved narration could not be loaded. <button className="text-button" onClick={refresh}>Try again</button></div>}
           {alert&&<p className="feedback" role="status">{alert}</p>}
-          {!nextPage && <BookDownload/>}
         </article>
       </section>
       <div className="turns">

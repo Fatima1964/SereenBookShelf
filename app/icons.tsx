@@ -1,4 +1,5 @@
 const paths = {
+  replay: <><path d="M3 10a9 9 0 1 1 1.7 8.1M3 4v6h6"/></>,
   book: <><path d="M3 4.5c3-1 6-.8 9 1.2 3-2 6-2.2 9-1.2v14c-3-1-6-.8-9 1.2-3-2-6-2.2-9-1.2z"/><path d="M12 6v13"/></>,
   mic: <><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"/></>,
   pages: <><rect x="3" y="3" width="7.5" height="7.5" rx="1.3"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.3"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.3"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.3"/></>,

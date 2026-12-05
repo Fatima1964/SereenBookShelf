@@ -2,7 +2,6 @@
 
 import {useEffect, useRef, useState} from "react";
 import {pages} from "./book";
-import {BookDownload} from "./book-download";
 import {Icon} from "./icons";
 import "./flipbook.css";
 
@@ -181,7 +180,6 @@ export function Flipbook({page, tracks}: {page: number; tracks: Record<number,st
       </nav>
       {tracks[page] && <div className="fb-audio"><label htmlFor="fb-narration"><Icon name="headphones" size={17}/>Sereen’s narration</label>
         <audio key={page + "-" + tracks[page]} id="fb-narration" controls preload="metadata" src={"/api/narration/" + page + "?v=" + encodeURIComponent(tracks[page])}/></div>}
-      {page === lastPage && <BookDownload/>}
     </div>
   </main>;
 }
