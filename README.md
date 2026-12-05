@@ -1,0 +1,15 @@
+# Sereen’s Bookshelf
+
+Super Kids is an illustrated story by Sereen Khatib. Read its eight scenes in the standard reader or the animated flipbook. The last page of either view offers the complete nine-page A4 portrait PDF.
+
+## Author studio
+
+Open Author studio, choose a page, and record or import audio. Preview each take before saving it. Saved narration appears on its page. After all eight pages have recordings, the cover offers continuous playback. Microphone recording requires HTTPS or localhost and browser microphone permission.
+
+The hosted Sites edition stores recordings in its R2 bucket and uses the signed-in author account. On Netlify, set the environment variable `STORYBOOK_AUTHOR_CODE` for the edge function. The studio uses this code to authorize changes. Readers open the story without the code. Each host stores its own recordings.
+
+## Run and build
+
+Use Node.js 22.13 or later and run `npm ci`. Use `npm run dev` for a local preview, `npm run build` for Sites, or `npm run build:netlify` for Netlify. Netlify uses the included build and publish settings.
+
+The reader and flipbook share the corrected text in `app/story.json` and the illustrations in `public/art/`. After editing either, regenerate the print edition with `python scripts/make-print-book.py` using Pillow and ReportLab.
