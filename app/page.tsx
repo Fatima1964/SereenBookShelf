@@ -5,6 +5,7 @@ import {Icon} from "./icons";
 import {Flipbook} from "./flipbook";
 import {BookDownload} from "./book-download";
 import {StoryDoodle} from "./story-doodle";
+import {LivingPicture,MotionButton,usePictureMotion} from "./living-picture";
 import {Recorder} from "./recorder";
 import {AuthorAccess} from "./author-access";
 
@@ -19,6 +20,10 @@ function fromHash():View {
 function Brand(){return <><span className="mark"><Icon name="book" size={23}/></span><span className="brand-text">Sereen’s <i>Bookshelf</i></span></>;}
 export default function Home(){
   const [view,setView]=useState<View>({mode:"cover",page:2});
+  const motion=usePictureMotion();
+  const [replay,setReplay]=useState(0);
+  const [preview,setPreview]=useState<string|null>(null);
+  const [enlarged,setEnlarged]=useState(false);
   const [tracks,setTracks]=useState<Tracks>({});
   const [editable,setEditable]=useState<boolean|null>(null);
   const [codeAccess,setCodeAccess]=useState(false);
@@ -45,7 +50,7 @@ export default function Home(){
       }
       const withinFlipbook=currentHash.current.startsWith("#flipbook") && location.hash.startsWith("#flipbook");
       currentHash.current=location.hash;
-      const route=fromHash();setView(route);setAlert("");
+      const route=fromHash();setView(route);setAlert("");setPreview(null);setEnlarged(false);illustration.current?.close();
       const anchor=location.hash==="#pages";
       if(anchor)requestAnimationFrame(()=>document.getElementById("pages")?.scrollIntoView());
       else if(!initial && !withinFlipbook){window.scrollTo(0,0);requestAnimationFrame(()=>titleRef.current?.focus({preventScroll:true}));}
@@ -70,8 +75,8 @@ export default function Home(){
   function stopNavigation(e:React.MouseEvent<HTMLElement>){
     if(lockedRef.current && (e.target as HTMLElement).closest("a[href^='#']")){e.preventDefault();setAlert("Finish your recording, then save or discard your take before turning the page.");}
   }
-  if(mode==="flipbook") return <Flipbook page={page} tracks={tracks}/>;
-  return <div className="site" onClickCapture={stopNavigation}>
+  if(mode==="flipbook") return <Flipbook page={page} tracks={tracks} motion={motion}/>;
+  return <div className="site" data-motion={motion.enabled} onClickCapture={stopNavigation}>
     <a className="skip" href="#main" onClick={e=>{e.preventDefault();document.getElementById("main")?.focus();}}>Skip to story</a>
     <header className="mast"><div className="shell mast-inner">
       <a className="brand" href="#cover" aria-label="Sereen’s Bookshelf home"><Brand/></a>
@@ -93,31 +98,38 @@ export default function Home(){
           {allRecorded && <a className="listen-story" href="#listen/2"><Icon name="headphones" size={18}/>Listen to the story</a>}
         </div>
         <div className="hero-visual">
-          <div className="art-stack"><img className="cover-art" src="/art/cover.webp" alt="Eric, Sophia, Leo, and Aliyah fly above the city in their superhero suits." fetchPriority="high"/></div>
+          <div className="art-stack"><LivingPicture className="cover-art" scene="cover" active={motion.enabled} restart={replay} priority alt="Eric, Sophia, Leo, and Aliyah fly above the city in their superhero suits."/></div>
           <span className="art-label"><span aria-hidden="true">★</span> Superhero fiction</span>
-          <StoryDoodle scene="cover"/>
+          <StoryDoodle scene="cover" animated={motion.enabled} replay={replay}/>
+          <div className="cover-motion-controls">
+            <MotionButton {...motion}/>
+            {motion.enabled && <button type="button" className="picture-control replay-control" aria-label="Replay cover animation" onClick={()=>setReplay(n=>n+1)}><Icon name="replay" size={16}/></button>}
+          </div>
         </div>
       </section>
       <section id="pages" className="contents" aria-labelledby="contents-title">
         <div className="contents-header"><div className="contents-title"><span className="contents-icon"><Icon name="pages" size={22}/></span><h2 id="contents-title">Inside the story</h2></div>
         <span className="count">{pages.length} story pages</span></div>
-        <div className="card-grid">{pages.map(s=><a className="scene-card" href={"#read/"+s.number} key={s.number}>
-          <div className="card-art"><img loading="lazy" src={"/art/"+s.art+".webp"} alt={s.alt}/><span className="page-tab">Page {s.number}</span></div>
+        <div className="card-grid">{pages.map(s=><a className="scene-card" href={"#read/"+s.number} key={s.number}
+          onPointerEnter={e=>{if(e.pointerType!=="touch") setPreview(s.art);}} onPointerLeave={()=>setPreview(null)}
+          onFocus={()=>setPreview(s.art)} onBlur={()=>setPreview(null)}>
+          <div className="card-art"><LivingPicture scene={s.art} alt={s.alt} active={motion.enabled && preview===s.art} preview lazy/><span className="page-tab">Page {s.number}</span></div>
           <div className="card-copy"><h3>{s.title}</h3><Icon name="book" size={17}/></div>
         </a>)}</div>
       </section>
     </>:<>
       <div className="reader-tools"><a className="return-link" href="#cover"><Icon name="book" size={17}/>Book cover</a>
         {!studio && <a className="return-link flipbook-switch" href={"#flipbook/"+page}><Icon name="layers" size={17}/>Flipbook view</a>}
+        {!studio && <MotionButton {...motion}/>}
         <button className="text-size" aria-pressed={large} onClick={toggleText}><span aria-hidden="true">Aa</span>{large?"Standard text":"Larger text"}</button></div>
       <section className="spread" aria-labelledby="scene-title">
-        <div className="spread-art"><img src={"/art/"+scene.art+".webp"} alt={scene.alt}/>
-          <button className="enlarge" aria-label="Enlarge illustration" onClick={()=>illustration.current?.showModal()}><Icon name="expand" size={18}/></button></div>
+        <div className="spread-art"><LivingPicture scene={scene.art} alt={scene.alt} active={motion.enabled && !studio && !enlarged}/>
+          <button className="enlarge" aria-label="Enlarge illustration" onClick={()=>{illustration.current?.showModal();setEnlarged(true);}}><Icon name="expand" size={18}/></button></div>
         <article className="paper">
           <p className="section-kicker"><span></span>{studio?"Author studio":"Super Kids"}<b>·</b>Page {page}</p>
           <div className="scene-heading">
             <h1 id="scene-title" ref={titleRef} tabIndex={-1}>{scene.title}</h1>
-            {!studio && <StoryDoodle key={scene.art} scene={scene.art}/>}
+            {!studio && <StoryDoodle key={scene.art} scene={scene.art} animated={motion.enabled}/>}
           </div>
           <div className={"prose"+(large?" large":"")}>{scene.paragraphs.map(p=><p key={p}>{p}</p>)}</div>
           {!studio && <div className="reader-audio">{tracks[page]?<><div className="audio-label"><Icon name="headphones" size={18}/>Author’s narration</div>
@@ -134,8 +146,8 @@ export default function Home(){
         <a href={nextPage ? pageUrl(nextPage.number) : "#pages"} className="button green">{nextPage ? "Next page" : "Book contents"}<Icon name={nextPage ? "next" : "pages"} size={17}/></a>
       </div>
       {studio&&<p className="progress-note">{pages.filter(p => tracks[p.number]).length} of {pages.length} pages recorded</p>}
-      <dialog ref={illustration} className="lightbox" onClick={e=>{if(e.target===illustration.current)illustration.current.close();}}>
-        <div><img src={"/art/"+scene.art+".webp"} alt={scene.alt}/><button aria-label="Close illustration" onClick={()=>illustration.current?.close()}><Icon name="close"/></button></div></dialog>
+      <dialog ref={illustration} className="lightbox" onClose={()=>setEnlarged(false)} onClick={e=>{if(e.target===illustration.current)illustration.current.close();}}>
+        <div><LivingPicture scene={scene.art} alt={scene.alt} active={motion.enabled && enlarged && !studio}/>{enlarged && !studio && <MotionButton {...motion}/>}<button aria-label="Close illustration" onClick={()=>illustration.current?.close()}><Icon name="close"/></button></div></dialog>
     </>}
     </main>
     <footer className="shell"><span><Icon name="book" size={16}/>Sereen’s Bookshelf</span><span><img src="/art/sk.svg" alt="" width="24" height="24"/> Sereen Khatib</span></footer>

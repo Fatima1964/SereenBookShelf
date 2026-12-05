@@ -185,3 +185,8 @@
 .fb-story h2{font:400 clamp(2.1rem,3.6vw,3.8rem)/1 Bangers,Impact,sans-serif;letter-spacing:.02em}.fb-story p:first-of-type::first-letter{float:none;font:inherit;color:inherit;margin:0}.fb-ending{font:400 2rem Bangers;color:#663dab}
 .fb-title-rule{color:#8855cc}.fb-turns a{background:#423451;color:white}.fb-turns a.fb-next{background:#ffdc6c;color:#31243c}
 @media(max-width:759px){.fb-cover-title{font-size:clamp(3.2rem,10.5vw,5rem)}.fb-hardcover{padding:28px 7% 25px 11%}.fb-single{background-image:linear-gradient(90deg,#d6c9d8,#fff9ed 6%,#fffaf3 97%,#f0e4e9)}}
+
+.fb-options {justify-self:end;display:flex;align-items:center;gap:clamp(10px,2vw,24px)}
+.fb-toolbar .picture-control {border:1px solid #c3adcf88;border-radius:18px;padding:5px 12px;min-height:36px;box-shadow:none;background:#352b42}
+.fb-cover-art.living-picture {height:auto}
+@media(max-width:759px){.fb-toolbar{grid-template-columns:auto 1fr}.fb-options{gap:9px}.fb-toolbar .picture-control{font-size:.8rem;padding:5px 8px}}

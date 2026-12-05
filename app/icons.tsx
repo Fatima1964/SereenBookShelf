@@ -7,6 +7,7 @@ const paths = {
   leaf: <><path d="M4 20C2 11 7 4 20 3c2 12-6 17-13 15M4 21 15 9"/></>,
   layers: <><rect x="7" y="3" width="13" height="15" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h11"/></>,
   check: <path d="m4 12 5 5L20 6"/>,
+  pause: <><path d="M8 5v14M16 5v14" strokeWidth="3.5"/></>,
   play: <path d="m8 4 12 8-12 8z"/>,
   stop: <rect x="5" y="5" width="14" height="14" rx="1" fill="currentColor"/>,
   download: <><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></>,

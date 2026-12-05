@@ -2,6 +2,7 @@
 
 import {useEffect, useRef, useState} from "react";
 import {pages} from "./book";
+import {LivingPicture,MotionButton} from "./living-picture";
 import {Icon} from "./icons";
 import "./flipbook.css";
 
@@ -10,9 +11,9 @@ const flipUrl = (page: number) => page === 1 ? "#flipbook" : "#flipbook/" + page
 type Side = "left" | "right" | "single";
 type Turn = {from: number; to: number};
 
-function Cover() {
+function Cover({animate}:{animate:boolean}) {
   return <div className="fb-hardcover">
-    <img className="fb-cover-art" src="/art/cover.webp" alt="The four Super Kids soar over a city skyline."/>
+    <LivingPicture className="fb-cover-art" scene="cover" active={animate} alt="The four Super Kids soar over a city skyline."/>
     <div className="fb-cover-frame" aria-hidden="true"/>
     <h1 className="fb-cover-title">Super <em>Kids</em></h1>
     <div className="fb-credit">
@@ -22,13 +23,13 @@ function Cover() {
   </div>;
 }
 
-function PageFace({page, side}: {page: number; side: Side}) {
-  if (page === 1) return side === "left" ? null : <Cover/>;
+function PageFace({page, side,animate=false}: {page: number; side: Side;animate?:boolean}) {
+  if (page === 1) return side === "left" ? null : <Cover animate={animate}/>;
   const scene = pages.find(p => p.number === page)!;
   return <div className={"fb-paper fb-" + side}>
     <div className="fb-running" aria-hidden="true"><span>{side === "left" ? "Sereen Khatib" : "Super Kids"}</span></div>
     {side !== "right" && <div className="fb-plate">
-      <img src={"/art/" + scene.art + ".webp"} alt={scene.alt} draggable={false}/>
+      <LivingPicture scene={scene.art} alt={scene.alt} active={animate}/>
     </div>}
     {side !== "left" && <div className="fb-story">
       <h2>{scene.title}</h2>
@@ -42,7 +43,7 @@ function PageFace({page, side}: {page: number; side: Side}) {
   </div>;
 }
 
-export function Flipbook({page, tracks}: {page: number; tracks: Record<number,string>}) {
+export function Flipbook({page, tracks, motion}: {page: number; tracks: Record<number,string>; motion:{enabled:boolean;toggle:()=>void}}) {
   const root = useRef<HTMLElement>(null);
   const swipe = useRef<{x: number; y: number} | null>(null);
   const cancelClick = useRef(false);
@@ -79,12 +80,12 @@ export function Flipbook({page, tracks}: {page: number; tracks: Record<number,st
     if (table && window.matchMedia("(max-width: 759px)").matches && table.getBoundingClientRect().top < -40) {
       table.scrollIntoView({block:"start", behavior:"instant"});
     }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!motion.enabled) {
       setTurn(null); return;
     }
     const timer = window.setTimeout(() => setTurn(null), 850);
     return () => window.clearTimeout(timer);
-  }, [turn]);
+  }, [turn,motion.enabled]);
 
   useEffect(() => {
     function key(e: KeyboardEvent) {
@@ -132,9 +133,10 @@ export function Flipbook({page, tracks}: {page: number; tracks: Record<number,st
     <header className="fb-toolbar">
       <a href={page === 1 ? "#cover" : "#read/" + page}><Icon name="back" size={17}/>Standard view</a>
       <span className="fb-toolbar-title">Super Kids</span>
+      <div className="fb-options"><MotionButton {...motion}/>
       {supportsFull && <button type="button" aria-pressed={full} onClick={toggleFull}>
         <Icon name={full ? "close" : "expand"} size={17}/>{full ? "Exit full screen" : "Full screen"}
-      </button>}
+      </button>}</div>
     </header>
     {fullError && <p role="status" className="fb-status">{fullError}</p>}
     <div ref={desk} className="fb-desk">
@@ -157,9 +159,9 @@ export function Flipbook({page, tracks}: {page: number; tracks: Record<number,st
         }}>
         {turn && !single && <div className="fb-sizing" aria-hidden="true"><PageFace page={Math.max(page, pages[0].number)} side="right"/></div>}
         {!single && <div className={"fb-base fb-base-left" + (left === 1 ? " fb-empty" : "")}
-          aria-hidden={!!turn}><PageFace page={left} side="left"/></div>}
+          aria-hidden={!!turn}><PageFace page={left} side="left" animate={!turn && motion.enabled}/></div>}
         <div className={"fb-base fb-base-right" + (page === 1 && !turn ? " fb-front" : "")} aria-hidden={!!turn}>
-          <PageFace page={single ? page : right} side={single ? "single" : "right"}/>
+          <PageFace page={single ? page : right} side={single ? "single" : "right"} animate={!turn && motion.enabled}/>
         </div>
         {turn && <div key={turn.from + "-" + turn.to} className={"fb-leaf " + (forward ? "fb-forward" : "fb-backward")}
           aria-hidden="true" onAnimationEnd={e => {if (e.target === e.currentTarget) setTurn(null);}}>

@@ -37,8 +37,34 @@ footer.shell{border-top:1px solid #cfc6c0;display:flex;align-items:center;justif
 /* The star follows the cover's outer edge. The reading cues sit beside the title. */
 .cover-doodle{display:block;position:absolute;inset:-5% -3%;width:106%;height:110%;pointer-events:none;z-index:1}
 .art-label{z-index:2}
-.replay-doodle{position:absolute;z-index:2;bottom:0;left:3%;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 12px;border:2px solid var(--ink);border-radius:20px;background:var(--paper);box-shadow:2px 3px var(--ink);font-size:.88rem;font-weight:700;color:var(--ink)}
-.replay-doodle:hover,.replay-doodle:focus-visible{background:#efe4ff}
 .scene-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .scene-doodle{display:block;flex:0 0 auto;width:clamp(59px,6.2vw,90px);aspect-ratio:94/72}
-@media(prefers-reduced-motion:reduce){.replay-doodle{display:none}}
+
+
+.living-picture {display:block;position:relative;overflow:hidden;width:100%}
+.picture-plane {display:block;position:absolute;top:50%;left:50%;width:100%;transform:translate(-50%,-50%);overflow:hidden}
+.picture-plane img,.fb-plate .picture-plane img {position:absolute;inset:0;display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:fill}
+.picture-plane canvas {display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.paint-motion {opacity:0}
+.scene-atmosphere {z-index:1}
+.art-stack .cover-art {height:100%}
+.card-art .living-picture {position:absolute;inset:0;height:100%}
+.card-art .picture-plane {min-height:100%}
+.card-art .picture-plane img {position:absolute;inset:0;object-fit:cover}
+.cover-motion-controls {position:absolute;z-index:2;bottom:7px;left:2.5%;display:flex;gap:5px}
+.picture-control {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border:1.5px solid var(--ink);padding:6px 11px;border-radius:18px;background:var(--paper);color:var(--ink);font-weight:700;font-size:.86rem;box-shadow:1.5px 2px var(--ink);white-space:nowrap}
+.picture-control:hover,.picture-control:focus-visible {background:#efe4ff}
+.replay-control {width:40px;padding:0}
+.reader-tools .picture-control {min-height:34px}
+.lightbox > div {position:relative}
+.lightbox .living-picture {width:min(90vw, calc(85svh * var(--picture-ratio,1.5)))}
+.lightbox .living-picture img {max-width:none;max-height:none}
+.lightbox .picture-control {position:absolute;inset:auto auto 12px 12px;display:flex;width:auto;height:auto;color:var(--ink)}
+.site[data-motion=true] .hero h1 span {animation:title-arrive .75s ease-out both}
+.site[data-motion=true] .hero h1 em {animation:title-arrive .85s .06s cubic-bezier(.23,1.45,.36,1) both}
+.site[data-motion=true] .title-bolt {transform-origin:50% 60%;animation:bolt-charge 3.7s ease-in-out infinite}
+@keyframes title-arrive {from{transform:translateY(24%) rotate(5deg) scale(.88);opacity:.12}to{transform:none;opacity:1}}
+@keyframes bolt-charge {0%,56%,100%{transform:rotate(10deg) scale(1)}68%{transform:rotate(-9deg) scale(1.24);filter:drop-shadow(0 0 4px #ffc337)}82%{transform:rotate(18deg) scale(1.08)}}
+@media(max-width:700px){.cover-motion-controls{bottom:6px}.cover-motion-controls .picture-control{min-height:36px;font-size:.8rem}.cover-motion-controls .replay-control{width:36px}.reader-tools .picture-control{font-size:.8rem}.reader-tools{column-gap:10px;row-gap:8px}}
+.living-picture[data-playing=true][data-scene=cover] .picture-plane img {animation:flight-camera 7s ease-in-out infinite alternate}
+@keyframes flight-camera {from{transform:scale(1.025) translate(-.7%,.5%)}to{transform:scale(1.095) translate(1.3%,-.9%)}}
